@@ -1,0 +1,15 @@
+.git/
+.DS_Store
+.idea/
+.vscode/
+target/
+frontend/node_modules/
+src/main/resources/static/
+secret-mark-deploy.tar.gz
+.env*
+*.json.key
+service-account*.json
+google_sheet_secret-mark-credentials.json
+*credentials*.json
+*.pem
+*.p12

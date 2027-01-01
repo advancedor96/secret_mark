@@ -1,0 +1,16 @@
+.git
+.idea
+.vscode
+.mvn
+target
+frontend/node_modules
+src/main/resources/static
+*.json.key
+service-account*.json
+google_sheet_secret-mark-credentials.json
+secret-mark-deploy.tar.gz
+.env*
+**/*credentials*.json
+**/.env*
+**/*.pem
+**/*.p12
