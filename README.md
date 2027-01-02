@@ -105,6 +105,15 @@ APP_SHEET_ID="你的 Sheet ID" GOOGLE_APPLICATION_CREDENTIALS="$PWD/google_sheet
 
 之後部署 Cloud Run 時，應將同一個 service account 設為 Cloud Run 的 **service identity**；Cloud Run 可自動提供憑證，不需上傳 JSON key。[Google 官方說明](https://docs.cloud.google.com/run/docs/securing/service-identity)
 
+## PWA（安裝到手機或電腦）
+
+前端可安裝成 App，設定在 `frontend/public/`：`manifest.json`（名稱、圖示、顏色）、`sw.js`（service worker）和 `icons/`。
+
+- iPhone：用 Safari 開啟網站，選 **分享 → 加入主畫面**。
+- Android／電腦：用 Chrome 開啟網站，選 **安裝應用程式**。
+
+離線時只能開啟月曆畫面；`/api` 不快取，所以讀取和修改標記都需要網路。Service worker 只在正式建置中啟用，`npm run dev` 不會啟用。
+
 ## 測試
 
 ```bash
