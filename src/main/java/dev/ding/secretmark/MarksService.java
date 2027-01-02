@@ -6,7 +6,9 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 
@@ -18,12 +20,13 @@ public class MarksService {
         this.sheet = sheet;
     }
 
-    public List<String> getMarkedDates(YearMonth month) {
+    public List<String> getMarkedDates(YearMonth... months) {
+        Set<YearMonth> wanted = Set.copyOf(Arrays.asList(months));
         List<List<String>> rows = checkedRows();
         List<String> dates = new ArrayList<>();
         for (int index = 1; index < rows.size(); index++) {
             List<String> row = rows.get(index);
-            if (row.size() > 1 && "did".equals(row.get(1)) && isInMonth(row.get(0), month)) {
+            if (row.size() > 1 && "did".equals(row.get(1)) && isInMonths(row.get(0), wanted)) {
                 dates.add(row.get(0));
             }
         }
@@ -72,9 +75,9 @@ public class MarksService {
         return rows;
     }
 
-    private static boolean isInMonth(String text, YearMonth month) {
+    private static boolean isInMonths(String text, Set<YearMonth> months) {
         try {
-            return YearMonth.from(LocalDate.parse(text)).equals(month);
+            return months.contains(YearMonth.from(LocalDate.parse(text)));
         } catch (RuntimeException error) {
             return false;
         }

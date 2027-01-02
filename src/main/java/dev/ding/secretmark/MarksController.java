@@ -33,11 +33,13 @@ public class MarksController {
     }
 
     @GetMapping
-    public Map<String, List<String>> getMarks(@RequestParam(required = false) String month) {
+    public Map<String, List<String>> getMarks(@RequestParam(name = "month", required = false) List<String> months) {
         requireMarksEnabled();
         try {
-            YearMonth selectedMonth = month == null ? YearMonth.now() : YearMonth.parse(month);
-            return Map.of("dates", marks.getMarkedDates(selectedMonth));
+            YearMonth[] selectedMonths = months == null || months.isEmpty()
+                    ? new YearMonth[] {YearMonth.now()}
+                    : months.stream().map(YearMonth::parse).toArray(YearMonth[]::new);
+            return Map.of("dates", marks.getMarkedDates(selectedMonths));
         } catch (DateTimeParseException error) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "month must be YYYY-MM", error);
         }

@@ -14,7 +14,8 @@ async function cacheShell() {
 async function loadPage(request) {
   const cache = await caches.open(CACHE)
   try {
-    const response = await fetch(request)
+    // Skip the browser's HTTP cache, so a new deployment shows up on the next visit.
+    const response = await fetch(request, { cache: 'reload' })
     if (response.ok) await cache.put('/', response.clone())
     return response
   } catch (error) {

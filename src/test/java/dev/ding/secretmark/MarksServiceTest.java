@@ -51,6 +51,8 @@ class MarksServiceTest {
 
         assertEquals(List.of("2027-01-31"), marks.getMarkedDates(YearMonth.of(2027, 1)));
         assertEquals(List.of("2027-02-01"), marks.getMarkedDates(YearMonth.of(2027, 2)));
+        assertEquals(List.of("2027-01-31", "2027-02-01"),
+                marks.getMarkedDates(YearMonth.of(2027, 1), YearMonth.of(2027, 2)));
     }
 
     @Test

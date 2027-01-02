@@ -12,7 +12,7 @@ API：
 
 | 方法 | 路徑 | 用途 |
 | --- | --- | --- |
-| `GET` | `/api/marks?month=2027-01` | 從 Sheet 讀取指定月份已標記的日期，回傳 `{"dates":["2027-01-01"]}` |
+| `GET` | `/api/marks?month=2027-01` | 從 Sheet 讀取指定月份已標記的日期，可用逗號一次查多個月（`month=2027-01,2027-02`），回傳 `{"dates":["2027-01-01"]}` |
 | `PUT` | `/api/marks/2027-01-01` | 傳入 `{"marked":true}` 或 `{"marked":false}`；可使用任何有效日期 |
 | `GET` | `/api/health` | 不連 Google Sheet，回傳服務狀態及標記功能是否啟用 |
 
